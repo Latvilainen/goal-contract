@@ -1,5 +1,7 @@
 # goal-contract
 
+[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 The contract format for goal-driven agent work.
 
 **If a separate evaluator can't grade it, it doesn't get dispatched.**
@@ -95,6 +97,10 @@ Every verification outcome lands in exactly one:
 
 goal-guardian encodes the split in exit codes: `1` = code failure,
 `2` = infrastructure.
+
+---
+
+**Part of the loop:** [goal-guardian](https://github.com/Latvilainen/goal-guardian) — executes these contracts and hashes the verdict · [demo-ledger](https://github.com/Latvilainen/demo-ledger) — where each run's row lands · [delm](https://github.com/Latvilainen/delm) — the engine that runs the waves.
 
 ## License
 

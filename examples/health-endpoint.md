@@ -68,10 +68,11 @@ Escalation:
 }
 ```
 
-Run it with the independent guardian:
+Run it with the independent guardian (from a
+[goal-guardian](https://github.com/Latvilainen/goal-guardian) checkout):
 
 ```bash
-python3 scripts/wave_guardian.py --goals examples/health-endpoint.json
+python3 scripts/wave_guardian.py --goals /path/to/health-endpoint.json
 ```
 
 The verdict line carries a `verdict_hash` that covers only the gate
