@@ -1,0 +1,12 @@
+{
+  "name": "health-endpoint",
+  "cwd": "/repo",
+  "timeout_s": 120,
+  "verifyCmds": [
+    {"cmd": "pytest tests/test_health.py -q", "expect": "2 passed"},
+    {"cmd": "pytest -q", "expect": "exit_code:0"},
+    {"cmd": "grep -c '\"/health\"' app/api.py", "expect": "1"},
+    {"cmd": "curl -s -o /dev/null -w '%{http_code}' localhost:8000/health", "expect": "200"},
+    {"cmd": "curl -s localhost:8000/health", "expect": "{\"status\":\"ok\"}"}
+  ]
+}
