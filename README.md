@@ -35,6 +35,19 @@ Escalation:
   - verify cannot run    → INFRA: report, make no edits
 ```
 
+## How a contract travels
+
+```mermaid
+flowchart LR
+    C["write the contract<br/>goal · files · verifyCmds<br/>safety hook · non-goals"] --> T{"six tests<br/>separable · no adjectives<br/>satisfiable · baseline<br/>absence-safe · deterministic"}
+    T -->|pass| J["goal.json<br/>the machine form"]
+    T -->|fail| C
+    J --> G["goal-guardian<br/>runs the gates"]
+    G -->|exit 0| P["PASS<br/>+ verdict_hash"]
+    G -->|exit 1| F["FAIL<br/>fix the code"]
+    G -->|exit 2| I["INFRA<br/>re-run the gates — zero code edits"]
+```
+
 ## The six tests a contract must pass before dispatch
 
 1. **Separable.** A different process, given only the contract, can run the
