@@ -78,6 +78,21 @@ directly:
 string is a substring match against combined stdout+stderr. Missing
 `expect` defaults to `exit_code:0`.
 
+## Use it
+
+1. **Write the contract** from the template above — the contract is the
+   spec the work is dispatched against.
+2. **Put the Verify lines in the machine form** (`goal.json`) — the same
+   commands and expects, nothing added at hand-off.
+3. **Hand the JSON to
+   [goal-guardian](https://github.com/Latvilainen/goal-guardian)** — it
+   runs the gates as a separate process and emits the verdict hash.
+   Exit `0` pass · `1` code failure · `2` infra failure.
+
+Harness-agnostic: the contract is plain text and JSON — no framework, no
+dependencies. Any agent loop that can run the Verify commands works
+(Claude Code, a cron script, CI, your own runner).
+
 ## Filled example
 
 See [`examples/health-endpoint.md`](examples/health-endpoint.md) — a
