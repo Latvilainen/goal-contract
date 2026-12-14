@@ -39,13 +39,28 @@ Escalation:
 
 ```mermaid
 flowchart LR
-    C["write the contract<br/>goal · files · verifyCmds<br/>safety hook · non-goals"] --> T{"six tests<br/>separable · no adjectives<br/>satisfiable · baseline<br/>absence-safe · deterministic"}
-    T -->|pass| J["goal.json<br/>the machine form"]
+    C["write the contract<br/>goal · files · verifyCmds<br/>safety hook · non-goals"]:::goal --> T{"six tests<br/>separable · no adjectives<br/>satisfiable · baseline<br/>absence-safe · deterministic"}:::lens
+    T -->|pass| J["goal.json<br/>the machine form"]:::neutral
     T -->|fail| C
-    J --> G["goal-guardian<br/>runs the gates"]
-    G -->|exit 0| P["PASS<br/>+ verdict_hash"]
-    G -->|exit 1| F["FAIL<br/>fix the code"]
-    G -->|exit 2| I["INFRA<br/>re-run the gates — zero code edits"]
+    J --> G["goal-guardian<br/>runs the gates"]:::worker
+    G -->|exit 0| P["PASS<br/>+ verdict_hash"]:::ok
+    G -->|exit 1| F["FAIL<br/>fix the code"]:::fail
+    G -->|exit 2| I["INFRA<br/>re-run the gates — zero code edits"]:::infra
+
+    classDef goal fill:#4f46e5,stroke:#4338ca,color:#fff
+    classDef lens fill:#d97706,stroke:#b45309,color:#fff
+    classDef worker fill:#2563eb,stroke:#1d4ed8,color:#fff
+    classDef ok fill:#16a34a,stroke:#15803d,color:#fff
+    classDef fail fill:#dc2626,stroke:#b91c1c,color:#fff
+    classDef infra fill:#ea580c,stroke:#c2410c,color:#fff
+    classDef neutral fill:#e2e8f0,stroke:#94a3b8,color:#0f172a
+
+    linkStyle default stroke:#64748b,stroke-width:1.5px
+    linkStyle 1 stroke:#16a34a,stroke-width:2px
+    linkStyle 2 stroke:#dc2626,stroke-width:2px
+    linkStyle 4 stroke:#16a34a,stroke-width:2px
+    linkStyle 5 stroke:#dc2626,stroke-width:2px
+    linkStyle 6 stroke:#ea580c,stroke-width:2px
 ```
 
 ## The six tests a contract must pass before dispatch
